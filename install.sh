@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # chatwoot-holidays installer
-# https://github.com/neocite/chatwoot-holidays
+# https://github.com/REPLACE_WITH_YOUR_USER/chatwoot-holidays
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/USER/chatwoot-holidays/main/install.sh | sudo bash
@@ -14,7 +14,7 @@ set -euo pipefail
 # -----------------------------------------------------------------------------
 # Constants
 # -----------------------------------------------------------------------------
-REPO_URL="${REPO_URL:-https://github.com/neocite/chatwoot-holidays.git}"
+REPO_URL="${REPO_URL:-https://github.com/REPLACE_WITH_YOUR_USER/chatwoot-holidays.git}"
 REPO_BRANCH="${REPO_BRANCH:-main}"
 INSTALL_DIR="${INSTALL_DIR:-/opt/chatwoot-holidays}"
 INSTALL_USER="${INSTALL_USER:-$(logname 2>/dev/null || echo "${SUDO_USER:-ubuntu}")}"
@@ -269,6 +269,10 @@ run_doctor() {
 # -----------------------------------------------------------------------------
 install_systemd() {
   step "Installing systemd units"
+
+  # Pre-create data/ directory so systemd's ReadWritePaths doesn't fail on first run
+  mkdir -p "$INSTALL_DIR/data"
+  chown "$INSTALL_USER:$INSTALL_USER" "$INSTALL_DIR/data"
 
   local svc_src="$INSTALL_DIR/systemd/chatwoot-holidays.service"
   local timer_src="$INSTALL_DIR/systemd/chatwoot-holidays.timer"

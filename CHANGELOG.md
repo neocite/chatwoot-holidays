@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- systemd service no longer fails on first run when `data/` directory doesn't exist yet (`ExecStartPre` now creates it). Previously caused `Failed to set up mount namespacing` error due to `ReadWritePaths` requiring the path to exist beforehand.
+- `install.sh` now pre-creates the `data/` directory before installing systemd units, preventing the same issue when running the installer.
+
 ## [1.0.0] - 2026-04-30
 
 ### Added

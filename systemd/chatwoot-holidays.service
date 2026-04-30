@@ -9,6 +9,11 @@ Type=oneshot
 User=__USER__
 WorkingDirectory=__INSTALL_DIR__
 EnvironmentFile=__INSTALL_DIR__/.env
+# Ensure data/ exists before the main process starts. This is needed because
+# ReadWritePaths below requires the path to exist when systemd sets up the namespace.
+# Runs as root (+ prefix) since the directory may not exist yet on first run.
+ExecStartPre=+/bin/mkdir -p __INSTALL_DIR__/data
+ExecStartPre=+/bin/chown __USER__:__USER__ __INSTALL_DIR__/data
 ExecStart=/usr/bin/node __INSTALL_DIR__/dist/index.js
 StandardOutput=journal
 StandardError=journal
