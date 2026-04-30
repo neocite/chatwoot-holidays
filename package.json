@@ -1,0 +1,48 @@
+{
+  "name": "chatwoot-holidays",
+  "version": "1.0.0",
+  "description": "Automatically close Chatwoot inboxes on public holidays with a custom message. Self-hosted, open source, multi-country.",
+  "main": "dist/index.js",
+  "bin": {
+    "chatwoot-holidays": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "check": "tsx src/index.ts --dry-run",
+    "doctor": "tsx src/cli/doctor.ts",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "chatwoot",
+    "holidays",
+    "automation",
+    "self-hosted",
+    "customer-support",
+    "out-of-office",
+    "nager-date",
+    "brasilapi"
+  ],
+  "author": "chatwoot-holidays contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/REPLACE_WITH_YOUR_USER/chatwoot-holidays"
+  },
+  "bugs": {
+    "url": "https://github.com/REPLACE_WITH_YOUR_USER/chatwoot-holidays/issues"
+  },
+  "homepage": "https://github.com/REPLACE_WITH_YOUR_USER/chatwoot-holidays#readme",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

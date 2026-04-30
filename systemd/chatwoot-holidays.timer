@@ -1,0 +1,14 @@
+[Unit]
+Description=Run chatwoot-holidays daily at 00:05
+Requires=chatwoot-holidays.service
+
+[Timer]
+# Runs daily at 00:05 in the system's local timezone.
+# To use a specific timezone, set the system tz: timedatectl set-timezone <tz>
+OnCalendar=*-*-* 00:05:00
+Persistent=true
+RandomizedDelaySec=60s
+Unit=chatwoot-holidays.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=chatwoot-holidays — automated holiday closures for Chatwoot
+Documentation=https://github.com/neocite/chatwoot-holidays
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__INSTALL_DIR__
+EnvironmentFile=__INSTALL_DIR__/.env
+ExecStart=/usr/bin/node __INSTALL_DIR__/dist/index.js
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=chatwoot-holidays
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=__INSTALL_DIR__/data
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true

@@ -1,0 +1,58 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly. What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `sudo systemctl start chatwoot-holidays.service`
+        2. Check journal logs
+        3. See error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor-output
+    attributes:
+      label: Doctor output
+      description: Run `npm run doctor` and paste the output. Redact your token!
+      render: shell
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "1.0.0 (or git SHA if installed from main)"
+    validations:
+      required: true
+
+  - type: input
+    id: chatwoot-version
+    attributes:
+      label: Chatwoot version
+      placeholder: "v3.x.x (self-hosted)"
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: "v20.11.0"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        `sudo journalctl -u chatwoot-holidays.service -n 50 --no-pager`
+        Redact any tokens, URLs, or PII.
+      render: shell

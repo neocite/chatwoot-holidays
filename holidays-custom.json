@@ -1,0 +1,9 @@
+{
+  "_comment": "Custom holidays not covered by the public API (regional, company recess, etc.). Format: 'YYYY-MM-DD': 'Holiday Name'. Custom holidays take precedence over national.",
+  "_examples": {
+    "2026-12-24": "Christmas Eve",
+    "2026-12-31": "New Year's Eve",
+    "2027-01-25": "São Paulo City Anniversary"
+  },
+  "holidays": {}
+}
